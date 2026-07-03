@@ -26,19 +26,58 @@ The ELO System is a mathematical way to create competitive rankings for players 
 ELO Rating data is available back to the 1900s, though much of the historical data is unofficial. 
 
 ### On Available Data Sources
-While there is data available from official sources, much of it requires scraping or API calls to acquire the data and then advanced analysis perform the abstractions to convert raw sport data into data that is meaningfully assembled and ready for analysis. Sports data is surprisingly complex and most compositions are not open-source.
+#### (WIP - TBD)
 
-The following data sources are used:
-(WIP - TBD)
+While there is data available from official sources, much of it requires scraping or API calls to acquire the data and then advanced analysis perform the abstractions to convert raw sport data into data that is meaningfully assembled and ready for analysis. Sports data is surprisingly complex and most analysis is not open-source.
 
-Data source 1: Historical ELO Ratings
-This data source...
+The following data sources are used: 
 
-Data source 2: World Cup Data
-This data source includes... 
+Source #0: The foundational source-of-truth that will be used across all datasets is the combination of World Cup Team + Year. If one of the following data sources has a clean and comprehensive foundation to extrapolate this, then that is the best method; otherwise it will have to be designed so that there is a joinable standard across all datasets. 
+Note: 
+- Most likely using the ELO dataset for this, although it may have some gaps and imperfections. In particular, most World Cup 2026 datasets seem to filter for only the teams actually participating, which means teams including Italy, Chile, Romania, Cameroon, Russia, and other historical participants relevant to historical analysis are missing. Additional work may be needed to make the source of truth more comprehensive. 
+v0.1 = likely limited to world cup teams since that is what most datasets focus on
+v0.2 = potentially expand to include non wc 2026 teams
 
-Data source 0 (the key): World Cup Team + Year 
-This data source is calculated in order to create a comprehensive source of truth for all teams across all years that all data sources can ultimately be joined onto.
+
+Source #1: Rich ELO Ratings (Essential)
+This dataset provides very rich ELO ratings and other values for World Cup 2026 teams.
+Notable fields: year, snapshot_date, country, (missing country code, create function)....
+rating, rank_max, rating_max, rank_avg, rating_avg, rank_min, rating_min,  
+matches_total, matches_home, matches_away, matches_neutral, wins, losses, draws, goals_for, goals_against, confederation, is_host
+https://www.kaggle.com/datasets/afonsofernandescruz/2026-fifa-world-cup-historical-elo-ratings 
+
+Source #2: Historical ELO Ratings (Optional, Supplemental) 
+This dataset provides annual/historical values for ELO that can be used to fill in gaps in dataset #1. 
+notable fields: date (snapshot_date), team (add country code), rating 
+https://www.kaggle.com/datasets/saifalnimri/international-football-elo-ratings
+*unicode needs cleaned up 
+drop: change, ...
+
+Source #3: All World Cup Editions (Very Important)
+This dataset gives historical context on the world cups.
+notable fields:
+drop: attendance, final_city
+https://www.kaggle.com/datasets/kulkarniparth09/fifa-world-cup-complete-dataset-19302026
+qa? 
+
+Source #4: All World Cup Matches (Important, Supplemental)
+This dataset is important to understand how teams ranked in historical world cups. 
+https://www.kaggle.com/datasets/nawfeelrahman1124444/the-ultimate-fifa-world-cup-dataset-1930-to-2026
+needs aggregated by team + year so it can be joined, to give additional info on what stage each team reached (more context than dataset #2), likely attributing a "highest round" to each team such as 1, 2, 4, 8, 16, 32, etc
+notable fields: all distinct teams, year, max stage (need to convert), 
+
+Source #5: World Cup 2026 Fixtures (Essential)
+This dataset is needed to simulate outcomes of matches in 2026, and to apply the trained model to.
+
+Source #6: World Cup 2026 Teams (Optional)
+- notable fields: fifa rank, best_wc_result, debut
+
+
+Data Out Of Scope:
+- Player related data
+- Coach related data 
+- Stadium related data
+- Country related data 
 
 
 ### Methodology 
@@ -52,8 +91,15 @@ The methodology is as follows:
 Using Python to perform analysis per the methodology.
 
 
+### Review 
+Reviewing predictions.
+
+
 ### Conclusion
-In conclusion... [Work in Progress]
+In conclusion... 
+
+
+### [Work in Progress]
 
 
 
